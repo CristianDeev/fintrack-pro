@@ -1,0 +1,68 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: #07070f;
+    color: #fff;
+    overflow-x: hidden;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #0d0d1a; }
+  ::-webkit-scrollbar-thumb { background: #2d2d4a; border-radius: 4px; }
+}
+
+@layer components {
+  /* Wallet card gradients */
+  .card-nequi    { background: linear-gradient(135deg, #4f1fa0 0%, #7c3aed 60%, #a855f7 100%); }
+  .card-bancolombia { background: linear-gradient(135deg, #0c3483 0%, #1d4ed8 60%, #3b82f6 100%); }
+  .card-mio      { background: linear-gradient(135deg, #92400e 0%, #d97706 60%, #fbbf24 100%); }
+  .card-efectivo { background: linear-gradient(135deg, #065f46 0%, #10b981 60%, #34d399 100%); }
+  .card-custom   { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 60%, #60a5fa 100%); }
+
+  /* Chip effect on cards */
+  .card-chip {
+    width: 36px; height: 28px;
+    background: linear-gradient(135deg, #fde68a, #f59e0b);
+    border-radius: 5px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-chip::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(90deg, transparent, transparent 33%, rgba(0,0,0,0.15) 33%, rgba(0,0,0,0.15) 34%);
+  }
+
+  /* Number input no spinners */
+  input[type=number]::-webkit-inner-spin-button,
+  input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+  input[type=number] { -moz-appearance: textfield; }
+
+  /* Focus ring */
+  .focus-ring { @apply focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent; }
+}
+
+/* Page transitions */
+.page-enter { animation: fadeIn 0.3s ease; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Noise texture overlay */
+.noise::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
